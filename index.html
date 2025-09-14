@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joki MLBB - Pro & Murah</title>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style11.css" />
+  <style>
+    /* Biar modal kelihatan */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+    }
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      max-height: 80%;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+    }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      font-size: 40px;
+      padding: 16px;
+      margin-top: -50px;
+      color: white;
+      user-select: none;
+    }
+    .prev { left: 0; }
+    .next { right: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Atas -->
+  <div class="top-background"></div>
+
+  <!-- Konten Utama -->
+  <div class="container fade-in">
+
+    <!-- Banner & Logo -->
+    <div class="logo-banner-container">
+      <div class="banner-track">
+        <img src="images/paket1.jpeg" class="banner-img" />
+        <img src="images/paket2.jpeg" class="banner-img" />
+        <img src="images/logoatas3.jpeg" class="banner-img" />
+        <img src="images/logoatas4.jpeg" class="banner-img" />
+        <img src="images/logoatas5.png" class="banner-img" />
+      </div>
+      <img src="logo.joki.jpeg" class="profile-img" />
+    </div>
+
+    <!-- Judul -->
+    <h1>JASA JOKI MLBB</h1>
+    <p>Penjoki profesional | 100% Aman | Harga Murah</p>
+
+    <!-- Tombol -->
+    <div class="button-group">
+      <a class="btn" href="https://wa.me/6289517880841?text=Min%20mau%20order%20joki target="_blank">
+        🔥 Pesan Joki Sekarang
+      </a>
+
+      <!-- Satu tombol saja -->
+      <a class="btn" href="#" id="btnTanyaPaket">
+        ❓ Tanya Paket
+      </a>
+
+      <!-- Tombol Gabung Grup -->
+<a class="btn mabar" href="#" id="btnMabar">
+  🎮 Gabung Grup Mabar
+</a>
+
+<!-- Modal Grup Mabar -->
+<div id="modalMabar" class="modal">
+  <span class="close">&times;</span>
+  <h2>Pilih Grup Mabar</h2>
+  <div class="button-group">
+    <a class="btn" href="https://wa.me/6289517880841?text=Min%20mau%20order%20ikut grup mabar target=" target="_blank">
+  Grup Mabar ALLTIER
+</a>
+<a class="btn" href="https://wa.me/6289517880841?text=Min%20mau%20order%20ikut grup mabar target=" target="_blank">
+  Grup Mabar EX 100 <i class="fas fa-star"></i>
+</a>
+<a class="btn" href="https://wa.me/6289517880841?text=Min%20mau%20order%20ikut grup mabar target=" target="_blank">
+  Grup Mabar EX 300 <i class="fas fa-star"></i>
+</a>
+
+  </div>
+</div>
+
+    </div>
+
+    <!-- Daftar gambar paket (hidden) -->
+    <div id="paketList" style="display:none;">
+      <img src="images/paket1.jpeg" alt="Paket Epic - Mythic" />
+      <img src="images/paket2.jpeg" alt="Pricelist oki" />
+      <img src="images/logoatas3.jpeg" alt="Joki Global Hero" />
+      <img src="images/logoatas4.jpeg" alt="Joki Unlian" />
+      <img src="images/logoatas5.png" alt="Mabar VIP" />
+    </div>
+
+    <!-- Modal Paket -->
+    <div id="modalPaket" class="modal">
+      <span class="close">&times;</span>
+      <img class="modal-content" id="imgPaket" alt="Paket Joki" />
+      <div id="caption"></div>
+      <a class="prev">&#10094;</a>
+      <a class="next">&#10095;</a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Joki MLBB by Masabgar</p>
+    <div class="footer-sosmed">
+      <a href="https://wa.me/6289517880841" class="footer-icon wa" target="_blank" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://www.instagram.com/masabgar?igsh=dW5mbWM4anJhbWs4&utm_source=qr" class="footer-icon ig" target="_blank" title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/@masabgar?_t=ZS-8ziaf9v0g33&_r=1" class="footer-icon tiktok" target="_blank" title="TikTok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="https://www.facebook.com/share/16wtnRBWHG/?mibextid=wwXIfr" class="footer-icon fb" target="_blank" title="Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const modal = document.getElementById("modalPaket");
+    const modalImg = document.getElementById("imgPaket");
+    const captionText = document.getElementById("caption");
+    const paketList = document.querySelectorAll("#paketList img");
+    let currentIndex = 0;
+
+    // Tombol buka modal
+    document.getElementById("btnTanyaPaket").onclick = function(e) {
+      e.preventDefault();
+      currentIndex = 0;
+      showImage(currentIndex);
+      modal.style.display = "block";
+    };
+
+    // Tombol close khusus modal Paket
+modal.querySelector(".close").onclick = function() {
+  modal.style.display = "none";
+};
+
+
+    // Navigasi
+    document.querySelector(".prev").onclick = function() {
+      currentIndex = (currentIndex - 1 + paketList.length) % paketList.length;
+      showImage(currentIndex);
+    };
+
+    document.querySelector(".next").onclick = function() {
+      currentIndex = (currentIndex + 1) % paketList.length;
+      showImage(currentIndex);
+    };
+
+    function showImage(index) {
+      modalImg.src = paketList[index].src;
+      captionText.innerHTML = paketList[index].alt;
+    }
+  </script>
+  <script>
+  // Modal Mabar
+  const modalMabar = document.getElementById("modalMabar");
+  const btnMabar = document.getElementById("btnMabar");
+  const spanCloseMabar = modalMabar.querySelector(".close");
+
+  btnMabar.onclick = function(e) {
+    e.preventDefault();
+    modalMabar.style.display = "block";
+  }
+
+  spanCloseMabar.onclick = function() {
+    modalMabar.style.display = "none";
+  }
+
+  window.onclick = function(event) {
+    if (event.target == modalMabar) {
+      modalMabar.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
